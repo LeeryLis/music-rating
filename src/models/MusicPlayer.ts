@@ -15,8 +15,13 @@ export class MusicPlayer {
     constructor(private _app: App) {
         this._audio = document.createElement("audio");
         this._audio.controls = false;
-        this._audio.style.width = "100%";
+        this._audio.preload = "auto";
+        this._audio.setAttribute("playsinline", "");
+        this._audio.setAttribute("webkit-playsinline", "");
         this._audio.volume = this._loadVolume();
+
+        document.body.appendChild(this._audio);
+
         this._bindAudioEvents();
     }
 
