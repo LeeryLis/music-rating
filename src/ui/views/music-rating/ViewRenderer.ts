@@ -78,7 +78,11 @@ export class ViewRenderer {
     }
 
     private _renderSidebar(): HTMLElement {
-        return renderSidebar(this._deps.queue, () => this._deps.onRerender());
+        return renderSidebar(
+            this._deps.queue,
+            this._deps.app,
+            () => this._deps.onRerender()
+        );
     }
 
     private _renderMain(): HTMLElement {
@@ -128,12 +132,22 @@ export class ViewRenderer {
     }
 
     private _renderRatingEmpty(): HTMLElement {
-        return renderEmptyForMode(this._deps.queue.mode, () => this._handleShowAll());
+        if (this._deps.repo.collectTracks().length === 0) {
+            return renderEmptyForMode("all", () => this._handleShowAll());
+        }
+        const wrap = el("div", "music-rating-empty");
+        wrap.appendChild(el("div", "music-rating-empty-msg", t("view.empty.filtered")));
+        const btn = el("button", "music-rating-empty-action", t("view.empty.resetFilter")) as HTMLButtonElement;
+        btn.onclick = () => this._handleShowAll();
+        wrap.appendChild(btn);
+        return wrap;
     }
 
     private _handleShowAll(): void {
-        if (this._deps.queue.mode !== "unrated") return;
-        this._deps.queue.toggleMode();
+        this._deps.queue.setFilter({
+            unrated: true,
+            ratings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        });
         this._deps.onRerender();
     }
 
