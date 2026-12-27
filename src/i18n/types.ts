@@ -11,12 +11,24 @@ export interface TranslationKeys {
     "view.empty.allRated": string;
     "view.empty.showAll": string;
     "view.empty.noPlayable": string;
+    "view.empty.filtered": string;
+    "view.empty.resetFilter": string;
 
     "sidebar.shuffle": string;
-    "sidebar.mode.filter": string;
-    "sidebar.mode.list": string;
+    "sidebar.filter": string;
     "sidebar.auto.on": string;
     "sidebar.auto.off": string;
+
+    "filter.title": string;
+    "filter.unrated": string;
+    "filter.presets": string;
+    "filter.savePresetTitle": string;
+    "filter.savePresetBtn": string;
+    "filter.presetNamePlaceholder": string;
+    "filter.presetNameRequired": string;
+    "filter.presetSaved": string;
+    "filter.deletePreset": string;
+    "filter.nothingSelected": string;
 
     "rating.clear": string;
     "rating.cleared": string;
@@ -81,6 +93,7 @@ export interface TranslationKeys {
     "common.cancel": string;
     "common.create": string;
     "common.delete": string;
+    "common.apply": string;
 
     "queue.search.placeholder": string;
 }

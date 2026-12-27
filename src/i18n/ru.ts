@@ -12,12 +12,24 @@ export const ru: TranslationKeys = {
     "view.empty.allRated": "Все треки оценены",
     "view.empty.showAll": "Показать все",
     "view.empty.noPlayable": "Нет треков для воспроизведения",
+    "view.empty.filtered": "Нет треков под текущий фильтр",
+    "view.empty.resetFilter": "Сбросить фильтр",
 
     "sidebar.shuffle": "Перемешать",
-    "sidebar.mode.filter": "Только без оценки",
-    "sidebar.mode.list": "Все треки",
+    "sidebar.filter": "Фильтр",
     "sidebar.auto.on": "Автовоспроизведение: включено",
     "sidebar.auto.off": "Автовоспроизведение: выключено",
+
+    "filter.title": "Фильтр по оценкам",
+    "filter.unrated": "Не оценено",
+    "filter.presets": "Пресеты",
+    "filter.savePresetTitle": "Сохранить текущий выбор",
+    "filter.savePresetBtn": "Сохранить",
+    "filter.presetNamePlaceholder": "Название пресета",
+    "filter.presetNameRequired": "Введите название пресета",
+    "filter.presetSaved": "Пресет «{name}» сохранён",
+    "filter.deletePreset": "Удалить пресет",
+    "filter.nothingSelected": "Ничего не выбрано — список будет пустым",
 
     "rating.clear": "Удалить оценку",
     "rating.cleared": "Оценка удалена",
@@ -82,6 +94,7 @@ export const ru: TranslationKeys = {
     "common.cancel": "Отмена",
     "common.create": "Создать",
     "common.delete": "Удалить",
+    "common.apply": "Применить",
 
     "queue.search.placeholder": "Поиск",
 };

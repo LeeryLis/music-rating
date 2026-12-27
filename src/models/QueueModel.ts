@@ -1,4 +1,5 @@
-import type { ModeState, PersistedQueue, QueueMode, TrackLike } from "../types";
+import type { FilterState, ModeState, PersistedQueue, QueueMode, TrackLike } from "../types";
+import { DEFAULT_FILTER } from "../types";
 import type { TrackRepository } from "./TrackRepository";
 
 const MODES: QueueMode[] = ["all", "unrated"];
@@ -15,8 +16,15 @@ export class QueueModel {
         this._state = {
             all: initial?.all ?? { queue: [], index: 0 },
             unrated: initial?.unrated ?? { queue: [], index: 0 },
-            mode: initial?.mode ?? "all",
+            mode: "all",
             autoAdvance: initial?.autoAdvance ?? false,
+            filter: {
+                unrated: initial?.filter?.unrated ?? DEFAULT_FILTER.unrated,
+                ratings: Array.isArray(initial?.filter?.ratings)
+                    ? [...initial.filter.ratings]
+                    : [...DEFAULT_FILTER.ratings],
+            },
+            filterPresets: initial?.filterPresets ?? {},
         };
     }
 
@@ -24,6 +32,8 @@ export class QueueModel {
     get mode(): QueueMode { return this._state.mode; }
     get autoAdvance(): boolean { return this._state.autoAdvance; }
     get active(): ModeState { return this._state[this._state.mode]; }
+    get filter(): FilterState { return this._state.filter; }
+    get filterPresets(): Record<string, FilterState> { return this._state.filterPresets; }
 
     get currentPath(): string | null {
         const a = this.active;
@@ -87,13 +97,33 @@ export class QueueModel {
         });
     }
 
-    toggleMode(): void {
+    setFilter(filter: FilterState): void {
         this._withTrackChangeDetection(() => {
-            const next = this._nextMode();
-            this._state.mode = next;
-            if (!this._state[next].queue.length) this._rebuildQueueFor(next);
+            this._state.filter = {
+                unrated: Boolean(filter.unrated),
+                ratings: Array.isArray(filter.ratings) ? [...filter.ratings] : [],
+            };
+            this._state.mode = "all";
+            this._rebuildQueueFor("all");
             this._persist();
         });
+    }
+
+    saveFilterPreset(name: string, filter: FilterState): void {
+        const key = name.trim();
+        if (!key) return;
+        this._state.filterPresets[key] = {
+            unrated: Boolean(filter.unrated),
+            ratings: Array.isArray(filter.ratings) ? [...filter.ratings] : [],
+        };
+        this._persist();
+    }
+
+    deleteFilterPreset(name: string): void {
+        if (this._state.filterPresets[name]) {
+            delete this._state.filterPresets[name];
+            this._persist();
+        }
     }
 
     toggleAutoAdvance(): void {
@@ -139,10 +169,6 @@ export class QueueModel {
         return result;
     }
 
-    private _nextMode(): QueueMode {
-        return this._state.mode === "all" ? "unrated" : "all";
-    }
-
     private _eachMode(fn: (mode: QueueMode) => void): void {
         for (const mode of MODES) fn(mode);
     }
@@ -171,7 +197,14 @@ export class QueueModel {
 
     private _poolForMode(mode: QueueMode): TrackLike[] {
         const all = this._repo.collectTracks();
-        return mode === "unrated" ? all.filter((t) => t.rating == null) : all;
+        if (mode === "unrated") {
+            return all.filter((t) => t.rating == null);
+        }
+        const f = this._state.filter;
+        return all.filter((t) => {
+            if (t.rating == null) return f.unrated;
+            return f.ratings.includes(t.rating);
+        });
     }
 
     private _mergeOrder(previous: string[], ordered: string[]): string[] {
