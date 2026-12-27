@@ -9,12 +9,24 @@ export const en: TranslationKeys = {
     "view.empty.allRated": "All tracks rated",
     "view.empty.showAll": "Show all",
     "view.empty.noPlayable": "No tracks to play",
+    "view.empty.filtered": "No tracks match the current filter",
+    "view.empty.resetFilter": "Reset filter",
 
     "sidebar.shuffle": "Shuffle",
-    "sidebar.mode.filter": "Only unrated",
-    "sidebar.mode.list": "All tracks",
+    "sidebar.filter": "Filter",
     "sidebar.auto.on": "Auto-advance: on",
     "sidebar.auto.off": "Auto-advance: off",
+
+    "filter.title": "Rating filter",
+    "filter.unrated": "Unrated",
+    "filter.presets": "Presets",
+    "filter.savePresetTitle": "Save current selection",
+    "filter.savePresetBtn": "Save",
+    "filter.presetNamePlaceholder": "Preset name",
+    "filter.presetNameRequired": "Enter a preset name",
+    "filter.presetSaved": "Preset \"{name}\" saved",
+    "filter.deletePreset": "Delete preset",
+    "filter.nothingSelected": "Nothing selected — list will be empty",
 
     "rating.clear": "Clear rating",
     "rating.cleared": "Rating cleared",
@@ -79,6 +91,7 @@ export const en: TranslationKeys = {
     "common.cancel": "Cancel",
     "common.create": "Create",
     "common.delete": "Delete",
+    "common.apply": "Apply",
 
     "queue.search.placeholder": "Search",
 };
