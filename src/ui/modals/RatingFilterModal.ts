@@ -37,7 +37,7 @@ export class RatingFilterModal extends Modal {
 
         this._renderHeader(root);
         this._renderRatingsSection(root);
-        this._renderSummary(root);
+        // this._renderSummary(root);
         this._renderPresets(root);
         this._renderSavePreset(root);
         this._renderFooter(root);
