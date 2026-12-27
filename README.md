@@ -8,20 +8,51 @@
 - Оценка треков от 1 до 10.
 - Воспроизведение прикреплённых аудиофайлов прямо в панели.
 - Открытие YouTube-ссылок для треков.
-- Кнопки: перемешивание очереди, фильтр по неоценённым трекам, автопереход.
+- Кнопки: перемешивание очереди, фильтр по оценкам, автопереход.
 - Автоматический переход к следующему треку, у которого есть аудиофайл.
 - Создание, редактирование и удаление треков без выхода из панели.
 - Автоматическое удаление заметки и папки исполнителя, когда удаляется последний трек.
 - Интерфейс на английском и русском языках.
 - Все свойства frontmatter, принадлежащие плагину, имеют префикс `music_rating_`, что исключает конфликты с другими плагинами.
 
-### Вкладка **Оценка**
+### Вкладка **Rating**
 
 ![Панель Music Rating](docs/screenshot-rating.png)
 
-### Вкладка **Очередь**
+### Вкладка **Queue**
 
 ![Вкладка «Очередь»](docs/screenshot-queue.png)
+
+### Добавление трека
+
+1. Нажать на кнопку добавления трека
+2. Ввести исполнителя и название трека
+3. Нажать на кнопку поиска трека в директории с музыкой (указанной в настройках) или ввести название **mp3** файла вручную
+4. Подтвердить создание
+
+![Модальное окно добавления трека](docs/screenshot-modal-add-track.png)
+
+### Оценка трека
+
+![Вкладка «Очередь»](docs/screenshot-rating-2.png)
+
+![Вкладка «Очередь»](docs/screenshot-queue-2.png)
+
+### Фильтрация очереди треков
+
+- Модальное окно фильтрации:
+
+![Вкладка «Очередь»](docs/screenshot-filter-1.png)
+
+- Сохранение выбранных фильтров:
+
+![Вкладка «Очередь»](docs/screenshot-filter-2.png)
+
+- Пример фильтрации:
+
+![Вкладка «Очередь»](docs/screenshot-filter-3.png)
+
+![Вкладка «Очередь»](docs/screenshot-queue-3.png)
 
 ## Установка
 
@@ -48,17 +79,24 @@
 ```
 Music/
     Artists/
-        Metallica.md
-        Nirvana.md
+        Imagine Dragons.md
+        Linkin Park.md
+        Sabaton.md
     Tracks/
-        Metallica/
-            One.md
-            Master of Puppets.md
-        Nirvana/
-            Smells Like Teen Spirit.md
+        Imagine Dragons/
+            Enemy.md
+            Warriors.md
+        Linkin Park/
+            In the End.md
+        Sabaton/
+            Carolus Rex.md
+            The Art Of War.md
     Audio/
-        Metallica - One.mp3
-        Nirvana - Smells Like Teen Spirit.mp3
+        Imagine Dragons - Enemy.mp3
+        Imagine Dragons - Warriors.mp3
+        Linkin Park - In the End.mp3
+        Sabaton - Carolus Rex.mp3
+        Sabaton - The Art Of War.mp3
     Artists.md
 ```
 
@@ -72,9 +110,9 @@ Music/
 ```
 ---
 music_rating_type: track
-music_rating_artist: "[[Metallica]]"
-music_rating_rating:
-music_rating_local_file: "[[Metallica - One.mp3]]"
+music_rating_artist: "[[Sabaton]]"
+music_rating_rating: 8
+music_rating_local_file: "[[Sabaton - Carolus Rex.mp3]]"
 music_rating_youtube_link: https://www.youtube.com/watch?v=...
 ---
 ```
@@ -84,7 +122,7 @@ music_rating_youtube_link: https://www.youtube.com/watch?v=...
 ---
 music_rating_type: artist
 music_rating_moc:
-    - "[[Artists]]"
+  - "[[Artists]]"
 ---
 ```
 
