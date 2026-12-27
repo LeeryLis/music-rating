@@ -847,10 +847,8 @@
     grid-template-columns: repeat(5, 1fr) 96px;
     grid-template-rows: repeat(2, 42px);
     gap: 6px;
-    padding: 8px;
+    padding: 0px;
     border-radius: 14px;
-    background: color-mix(in srgb, var(--background-secondary) 70%, transparent);
-    border: 2px solid var(--background-modifier-border);
     box-sizing: border-box;
 }
 
