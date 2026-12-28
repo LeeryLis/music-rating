@@ -17,17 +17,18 @@ export interface TrackListContext {
 
 export function renderTrackList(ctx: TrackListContext): HTMLElement {
     const wrap = el("div", "music-track-list");
-    const active = ctx.queue.active;
+    const paths = ctx.queue.paths;
 
-    if (!active.queue.length) {
+    if (!paths.length) {
         wrap.appendChild(el("div", "music-rating-empty", t("view.empty.noTracks")));
         return wrap;
     }
 
-    active.queue.forEach((path, i) => {
+    const currentIndex = ctx.queue.index;
+    paths.forEach((path, i) => {
         const track = ctx.repo.findTrackByPath(path);
         if (!track) return;
-        wrap.appendChild(_renderRow(ctx, track, path, i, active.index));
+        wrap.appendChild(_renderRow(ctx, track, path, i, currentIndex));
     });
 
     return wrap;

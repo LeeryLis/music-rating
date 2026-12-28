@@ -8,8 +8,6 @@ export interface TranslationKeys {
 
     "view.title": string;
     "view.empty.noTracks": string;
-    "view.empty.allRated": string;
-    "view.empty.showAll": string;
     "view.empty.noPlayable": string;
     "view.empty.filtered": string;
     "view.empty.resetFilter": string;

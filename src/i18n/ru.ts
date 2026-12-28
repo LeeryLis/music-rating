@@ -9,8 +9,6 @@ export const ru: TranslationKeys = {
 
     "view.title": "Music Rating",
     "view.empty.noTracks": "Нет треков",
-    "view.empty.allRated": "Все треки оценены",
-    "view.empty.showAll": "Показать все",
     "view.empty.noPlayable": "Нет треков для воспроизведения",
     "view.empty.filtered": "Нет треков под текущий фильтр",
     "view.empty.resetFilter": "Сбросить фильтр",
