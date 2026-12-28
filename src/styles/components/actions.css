@@ -1,0 +1,52 @@
+.music-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.music-action-btn {
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    background: var(--background-primary) !important;
+    border: 2px solid var(--background-modifier-border);
+    transition: 0.15s ease;
+}
+
+.music-action-btn:hover {
+    border-color: var(--interactive-accent);
+}
+
+.music-action-prev,
+.music-action-next {
+    flex: 0 0 56px;
+    width: 56px;
+}
+
+.music-action-arrow {
+    width: 30px !important;
+    height: 30px !important;
+    stroke: var(--text-normal);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.music-action-youtube {
+    flex: 1 1 auto;
+    padding: 0 18px;
+    font-weight: 900;
+    font-size: 0.95rem;
+}
+
+.music-action-youtube.none {
+    opacity: 0.3;
+    cursor: default;
+    pointer-events: none;
+}

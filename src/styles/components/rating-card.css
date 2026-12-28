@@ -1,0 +1,66 @@
+.music-rating-card {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    border-radius: 20px;
+    border: 2px solid var(--background-modifier-border);
+    background: linear-gradient(135deg, var(--background-primary), var(--background-secondary));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+    height: fit-content;
+}
+
+.music-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.music-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.music-header-meta {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.music-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--h2-color);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.music-rating-artist {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.music-rating-badge {
+    flex: 0 0 auto;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--background-primary) 80%, var(--background-secondary));
+    border: 2px solid var(--background-modifier-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    line-height: 1;
+}

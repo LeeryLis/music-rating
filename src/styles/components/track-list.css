@@ -1,0 +1,108 @@
+.music-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    position: relative;
+    padding-bottom: calc(var(--mobile-toolbar-height, 0px) + env(safe-area-inset-bottom) + 8px);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+.music-track-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: default;
+}
+
+.music-track-row:hover {
+    background: var(--background-secondary);
+}
+
+.music-track-row.is-current {
+    border-color: var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+}
+
+.music-track-num {
+    flex: 0 0 24px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.music-track-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.music-track-artist {
+    color: var(--text-muted);
+}
+
+.music-track-name {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+.music-track-rating {
+    flex: 0 0 32px;
+    text-align: right;
+    font-weight: 800;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-track-btn.music-icon-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.music-track-btn.music-icon-btn:hover {
+    background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+    color: var(--text-normal);
+}
+
+.music-track-btn.music-icon-btn .mr-btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.music-queue-search {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 4px 0 8px;
+    background: var(--background-primary);
+}
+
+.music-queue-search-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 2px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    box-sizing: border-box;
+}
+
+.music-queue-search-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
