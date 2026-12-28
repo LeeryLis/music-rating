@@ -1,0 +1,57 @@
+.music-rating-sidebar {
+    flex: 0 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px;
+    border-radius: 16px;
+    border: 3px solid var(--background-modifier-border);
+    background: linear-gradient(135deg, var(--background-primary), var(--background-secondary));
+    box-sizing: border-box;
+}
+
+.music-rating-sidebar>.music-rating-sidebar-btn {
+    flex: 0 0 auto;
+}
+
+.music-rating-sidebar-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.music-rating-sidebar-btn:focus,
+.music-rating-sidebar-btn:active,
+.music-rating-sidebar-btn:focus-visible {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.music-rating-sidebar-btn:hover {
+    color: var(--text-normal);
+    border-color: var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 12%, transparent) !important;
+}
+
+.music-rating-sidebar-btn.is-active {
+    color: var(--text-on-accent);
+    border-color: var(--interactive-accent);
+    background: color-mix(in srgb, var(--interactive-accent) 30%, transparent) !important;
+}

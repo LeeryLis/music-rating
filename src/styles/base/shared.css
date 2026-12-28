@@ -1,0 +1,36 @@
+.mr-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.mr-btn-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[data-rating-tier="none"] {
+    color: var(--text-muted);
+}
+
+[data-rating-tier="low"] {
+    color: var(--color-red);
+}
+
+[data-rating-tier="mid"] {
+    color: var(--color-orange);
+}
+
+[data-rating-tier="high"] {
+    color: var(--color-green);
+}
+
+[data-rating-tier="top"] {
+    color: var(--color-cyan);
+}

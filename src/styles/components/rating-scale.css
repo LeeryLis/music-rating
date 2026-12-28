@@ -1,0 +1,104 @@
+.music-rating-scale-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.music-rating-scale {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--background-secondary) 70%, transparent);
+    border: 2px solid var(--background-modifier-border);
+    box-sizing: border-box;
+}
+
+.music-rating-seg {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: transparent !important;
+    color: var(--text-normal);
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.music-rating-scale .music-rating-seg[data-rating-tier="low"] {
+    color: var(--color-red);
+    background: color-mix(in srgb, var(--color-red) 8%, transparent) !important;
+}
+
+.music-rating-scale .music-rating-seg[data-rating-tier="mid"] {
+    color: var(--color-orange);
+    background: color-mix(in srgb, var(--color-orange) 8%, transparent) !important;
+}
+
+.music-rating-scale .music-rating-seg[data-rating-tier="high"] {
+    color: var(--color-green);
+    background: color-mix(in srgb, var(--color-green) 8%, transparent) !important;
+}
+
+.music-rating-scale .music-rating-seg[data-rating-tier="top"] {
+    color: var(--color-cyan);
+    background: color-mix(in srgb, var(--color-cyan) 8%, transparent) !important;
+}
+
+.music-rating-scale .music-rating-seg:hover {
+    border-color: var(--interactive-accent);
+}
+
+.music-rating-scale .music-rating-seg.is-current {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 2px var(--interactive-accent) inset !important;
+    background: color-mix(in srgb, var(--interactive-accent) 35%, var(--background-primary)) !important;
+    color: var(--text-on-accent);
+}
+
+.music-rating-clear {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: transparent !important;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+}
+
+.music-rating-clear:hover {
+    color: var(--color-red);
+    border-color: var(--color-red);
+    background: color-mix(in srgb, var(--color-red) 12%, transparent) !important;
+}
+
+.music-rating-clear.is-disabled {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.music-rating-clear .mr-btn-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.4;
+}
