@@ -1,0 +1,78 @@
+.music-modal-label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.music-modal-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 2px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    box-sizing: border-box;
+}
+
+.music-modal-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+.music-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.music-modal-row {
+    margin-top: 10px;
+}
+
+.music-modal-required {
+    color: var(--color-red);
+    font-weight: 700;
+}
+
+.music-modal-input-wrap {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.music-modal-input-wrap>.music-modal-input {
+    flex: 1 1 auto;
+}
+
+.music-modal-sync-btn {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.15s ease;
+    box-shadow: none;
+    font-size: 18px;
+}
+
+.music-modal-sync-btn:hover {
+    color: var(--text-normal);
+    border-color: var(--interactive-accent);
+}
+
+.music-modal-sync-btn .mr-btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
