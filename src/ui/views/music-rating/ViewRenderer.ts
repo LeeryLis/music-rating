@@ -8,10 +8,11 @@ import { el } from "../../utils/dom";
 import { iconButton } from "../../utils/buttons";
 import { renderTrackCard } from "../../components/rating-tab/TrackCard";
 import { renderSidebar } from "../../components/rating-tab/Sidebar";
-import { renderEmptyForMode } from "../../components/rating-tab/EmptyState";
+import { renderEmptyFiltered, renderEmptyNoTracks } from "../../components/rating-tab/EmptyState";
 import { renderTrackList } from "../../components/queue-tab/TrackList";
 import { TrackSuggest } from "../../utils/suggest/TrackSuggest";
 import { App } from "obsidian";
+import { DEFAULT_FILTER } from "../../../types";
 
 export interface ViewRendererDeps {
     app: App;
@@ -133,21 +134,13 @@ export class ViewRenderer {
 
     private _renderRatingEmpty(): HTMLElement {
         if (this._deps.repo.collectTracks().length === 0) {
-            return renderEmptyForMode("all", () => this._handleShowAll());
+            return renderEmptyNoTracks();
         }
-        const wrap = el("div", "music-rating-empty");
-        wrap.appendChild(el("div", "music-rating-empty-msg", t("view.empty.filtered")));
-        const btn = el("button", "music-rating-empty-action", t("view.empty.resetFilter")) as HTMLButtonElement;
-        btn.onclick = () => this._handleShowAll();
-        wrap.appendChild(btn);
-        return wrap;
+        return renderEmptyFiltered(() => this._handleShowAll());
     }
 
     private _handleShowAll(): void {
-        this._deps.queue.setFilter({
-            unrated: true,
-            ratings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-        });
+        this._deps.queue.setFilter(DEFAULT_FILTER);
         this._deps.onRerender();
     }
 

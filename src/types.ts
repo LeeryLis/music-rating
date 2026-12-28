@@ -19,7 +19,6 @@ export const DEFAULT_SETTINGS: MusicRatingSettings = {
     language: "auto",
 };
 
-export type QueueMode = "all" | "unrated";
 export type ViewTab = "rating" | "queue";
 
 export interface FilterState {
@@ -32,15 +31,9 @@ export const DEFAULT_FILTER: FilterState = {
     ratings: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
 };
 
-export interface ModeState {
+export interface PersistedQueue {
     queue: string[];
     index: number;
-}
-
-export interface PersistedQueue {
-    all: ModeState;
-    unrated: ModeState;
-    mode: QueueMode;
     autoAdvance: boolean;
     filter: FilterState;
     filterPresets: Record<string, FilterState>;

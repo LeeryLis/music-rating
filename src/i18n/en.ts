@@ -6,8 +6,6 @@ export const en: TranslationKeys = {
 
     "view.title": "Music Rating",
     "view.empty.noTracks": "No tracks",
-    "view.empty.allRated": "All tracks rated",
-    "view.empty.showAll": "Show all",
     "view.empty.noPlayable": "No tracks to play",
     "view.empty.filtered": "No tracks match the current filter",
     "view.empty.resetFilter": "Reset filter",

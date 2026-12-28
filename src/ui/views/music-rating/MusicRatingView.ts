@@ -163,7 +163,7 @@ export class MusicRatingView extends ItemView {
     }
 
     private _handleVaultChange(): void {
-        this._queue.refresh();
+        this._queue.sync();
         this._render();
     }
 
