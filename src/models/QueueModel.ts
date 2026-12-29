@@ -53,8 +53,7 @@ export class QueueModel {
 
     initialize(): void {
         this._withTrackChangeDetection(() => {
-            if (this._state.queue.length) this._pruneQueue();
-            else this._rebuildQueue();
+            this._pruneQueue();
         });
     }
 
@@ -86,7 +85,7 @@ export class QueueModel {
 
     refresh(): void {
         this._withTrackChangeDetection(() => {
-            this._rebuildQueue();
+            this.sync();
             this._persist();
         });
     }
