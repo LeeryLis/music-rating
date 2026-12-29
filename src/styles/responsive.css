@@ -1,3 +1,10 @@
+@media (hover: none) and (pointer: coarse) {
+    .music-track-list {
+        padding-bottom: max(8px,
+                calc(max(var(--mobile-toolbar-height, 0px), 64px) + max(env(safe-area-inset-bottom, 0px), 48px) + 16px - var(--keyboard-height, 0px)));
+    }
+}
+
 @container music-rating (max-width: 640px) {
     .music-rating-outer {
         flex-direction: column;
