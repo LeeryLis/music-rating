@@ -86,9 +86,8 @@ function _handlePlayClick(
 
 function _renderTitle(track: { artist?: string; title: string }): HTMLElement {
     const title = el("div", "music-track-title");
-    title.appendChild(el("span", "music-track-artist", formatArtist(track.artist)));
-    title.appendChild(el("span", "music-track-sep", " — "));
     title.appendChild(el("span", "music-track-name", track.title));
+    title.appendChild(el("span", "music-track-artist", formatArtist(track.artist)));
     return title;
 }
 

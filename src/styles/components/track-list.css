@@ -7,6 +7,7 @@
     min-height: 0;
     overflow-y: auto;
     position: relative;
+    padding-top: 8px;
     padding-bottom: 8px;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
@@ -16,10 +17,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 10px;
     border: 1px solid transparent;
     cursor: default;
+    scroll-margin-top: 8px;
 }
 
 .music-track-row:hover {
@@ -32,10 +34,10 @@
 }
 
 .music-track-num {
-    flex: 0 0 24px;
+    flex: 0 0 28px;
     text-align: right;
     font-weight: 700;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
 }
@@ -43,25 +45,45 @@
 .music-track-title {
     flex: 1 1 auto;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.music-track-artist {
-    color: var(--text-muted);
 }
 
 .music-track-name {
     color: var(--text-normal);
     font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    max-width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.music-track-artist {
+    color: var(--text-muted);
+    opacity: 50%;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .music-track-rating {
     flex: 0 0 32px;
     text-align: right;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-variant-numeric: tabular-nums;
 }
 

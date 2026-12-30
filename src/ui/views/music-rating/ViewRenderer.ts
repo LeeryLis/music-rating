@@ -221,22 +221,19 @@ export class ViewRenderer {
             this._pendingFocusPath = null;
             this._focusQueueOnNextRender = false;
 
-            const maxScroll = Math.max(0, list.scrollHeight - list.clientHeight);
-
-            let target: HTMLElement | null = null;
-
-            if (pendingPath) {
-                target = list.querySelector<HTMLElement>(
+            const target = pendingPath
+                ? list.querySelector<HTMLElement>(
                     `.music-track-row[data-path="${CSS.escape(pendingPath)}"]`
-                );
-            }
-            if (!target) {
-                target = list.querySelector<HTMLElement>(".music-track-row.is-current");
+                )
+                : list.querySelector<HTMLElement>(".music-track-row.is-current");
+
+            if (target) {
+                target.scrollIntoView({ block: "start", inline: "nearest" });
+                return;
             }
 
-            list.scrollTop = target
-                ? Math.min(target.offsetTop, maxScroll)
-                : Math.min(this._queueScrollTop, maxScroll);
+            const maxScroll = Math.max(0, list.scrollHeight - list.clientHeight);
+            list.scrollTop = Math.min(this._queueScrollTop, maxScroll);
         });
     }
 }
